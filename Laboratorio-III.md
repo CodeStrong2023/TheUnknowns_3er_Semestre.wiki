@@ -498,8 +498,252 @@ except MiExcepcion as e:
 
 El manejo adecuado de excepciones es crucial para crear programas robustos y resistentes a errores.
 
+# Clase 6 - Manejo de Archivos
+## Manejo de Archivos en Python
+
+En Python, el manejo de archivos es una tarea común y fundamental para leer y escribir datos desde y hacia archivos en el sistema de archivos. Python proporciona funciones y métodos integrados que facilitan esta tarea de manera sencilla y eficiente.
+
+## Apertura de Archivos
+Para trabajar con archivos en Python, primero debes abrir el archivo utilizando la función open(), que devuelve un objeto de archivo. La sintaxis básica es:
+```python
+file = open('nombre_archivo', 'modo')
+
+```
+Donde nombre_archivo es el nombre del archivo y modo especifica cómo se abrirá el archivo. Algunos modos comunes son:
+
+**'r':** Lectura (predeterminado). El archivo debe existir.
+**'w':** Escritura. Crea un archivo nuevo o sobrescribe uno existente.
+**'a':** Añadir. Agrega al final del archivo si existe, o crea uno nuevo.
+**'b':** Modo binario.
+**'+':** Actualización (lectura y escritura).
+
+## Lectura de Archivos
+### Lectura Completa
+```python
+with open('archivo.txt', 'r') as file:
+    contenido = file.read()
+    print(contenido)
+
+```
+## Lectura Línea por Línea
+```python
+with open('archivo.txt', 'r') as file:
+    for linea in file:
+        print(linea.strip())  # .strip() elimina los saltos de línea
+```
+Leer Específica Cantidad de Caracteres
+ ```python
+with open('archivo.txt', 'r') as file:
+    parte = file.read(10)  # Lee los primeros 10 caracteres
+    print(parte)
+```
+Leer Líneas en una Lista
+```python
+with open('archivo.txt', 'r') as file:
+    lineas = file.readlines()
+    print(lineas)
+```
+## Escritura de Archivos
+### Sobrescribir un Archivo
+
+```python
+with open('archivo.txt', 'w') as file:
+    file.write("Esta es una nueva línea.\n")
+```
+### Añadir a un Archivo
+
+```python
+with open('archivo.txt', 'a') as file:
+    file.write("Esta línea se añade al final.\n")
+```
+
+## Uso del Bloque `with`
+El uso del bloque with es una buena práctica porque asegura que el archivo se cierre correctamente después de que se haya terminado de usar, incluso si ocurre una excepción. Esto simplifica el manejo de archivos y reduce el riesgo de errores.
+
+### Ejemplo Completo
+Aquí hay un ejemplo completo que demuestra cómo leer de un archivo y escribir en otro archivo:
+
+```python
+# Leer de un archivo
+with open('entrada.txt', 'r') as file_entrada:
+    contenido = file_entrada.read()
+
+# Procesar el contenido (convertir a mayúsculas)
+contenido_modificado = contenido.upper()
+
+# Escribir en un nuevo archivo
+with open('salida.txt', 'w') as file_salida:
+    file_salida.write(contenido_modificado)
+
+print("Archivo procesado y guardado como 'salida.txt'")
+
+```
+
+## Manejo de Excepciones al Trabajar con Archivos
+Es importante manejar excepciones cuando se trabaja con archivos para evitar que el programa falle si ocurre un error (como si el archivo no existe).
+```python
+try:
+    with open('archivo_inexistente.txt', 'r') as file:
+        contenido = file.read()
+except FileNotFoundError:
+    print("Error: El archivo no existe.")
+except IOError:
+    print("Error: Problema al leer el archivo.")
+
+```
+
+## Resumen
+* **Abrir Archivos:** Usando la función open().
+* **Leer Archivos:** Métodos como read(), readline(), y readlines().
+* **Escribir Archivos:** Métodos como write() y writelines().
+* **Modos de Apertura:** 'r', 'w', 'a', 'b', y combinaciones.
+* **Manejo de Excepciones:** Utilizando try y except.
+
+Estas son las bases del manejo de archivos en Python. Con estos conocimientos, puedes leer y escribir archivos de texto y binarios, y manejar errores potenciales de manera efectiva.
+
+# Clase 9-a Registros con Postgresql y Python
+
+PostgreSQL es un sistema de gestión de bases de datos relacional de código abierto y Python es un lenguaje de programación de alto nivel. La relación entre PostgreSQL y Python es significativa, ya que Python ofrece varias formas de interactuar con bases de datos PostgreSQL de manera eficiente y efectiva. A continuación, se detallan algunas formas en las que Python y PostgreSQL se relacionan:
 
 
+   **1. Librerías de Conexión:** Python proporciona librerías como Psycopg, SQLAlchemy y Django ORM que permiten conectarse a bases de datos PostgreSQL desde aplicaciones Python. Estas librerías facilitan la interacción con la base de datos, realizando consultas, inserciones, actualizaciones y eliminaciones de datos.
+
+   **2. Consultas SQL:** Python permite ejecutar consultas SQL directamente en bases de datos PostgreSQL utilizando las librerías mencionadas. Esto permite a los desarrolladores crear consultas personalizadas y complejas para recuperar y manipular datos de la base de datos.
+
+   **3. Integración con Frameworks Web:** Python es ampliamente utilizado en el desarrollo web, y muchos frameworks web populares como Django y Flask tienen soporte integrado para interactuar con bases de datos PostgreSQL. Esto facilita la creación de aplicaciones web robustas y escalables que utilizan PostgreSQL como su sistema de gestión de bases de datos.
+
+   **4. Procesamiento y Análisis de Datos:** Python es conocido por su capacidad en el procesamiento y análisis de datos. Al conectarse a PostgreSQL desde Python, los desarrolladores pueden extraer datos de la base de datos, realizar análisis, generar informes y visualizaciones, y mucho más.
+
+   **5. Automatización de Tareas de Administración:** Python se puede utilizar para automatizar tareas de administración de bases de datos PostgreSQL, como copias de seguridad, restauraciones, creación de tablas, entre otras. Esto simplifica la gestión y mantenimiento de la base de datos.
+
+En resumen, la relación entre PostgreSQL y Python es estrecha y beneficiosa para el desarrollo de aplicaciones que requieran almacenamiento y gestión de datos. Python ofrece una amplia gama de herramientas y librerías que facilitan la interacción con bases de datos PostgreSQL, lo que permite a los desarrolladores crear aplicaciones potentes y eficientes que satisfacen diversas necesidades de almacenamiento y manipulación de datos.
+
+## Conexión entre PostgreSQL y Python
+Para conectar Python con PostgreSQL, la librería más comúnmente utilizada es psycopg2, pero también hay otras como SQLAlchemy para ORM (Object-Relational Mapping) y pg8000 que es una implementación pura en Python.
+
+## Instalación de psycopg2
+Puedes instalar psycopg2 usando pip:
+```python
+pip install psycopg2
+
+```
+## Uso de psycopg2
+Conectar a la Base de Datos
+```python
+import psycopg2
+
+try:
+    # Establecer conexión
+    conexion = psycopg2.connect(
+        database="nombre_db",
+        user="usuario",
+        password="contraseña",
+        host="localhost",
+        port="5432"
+    )
+    print("Conexión exitosa")
+except Exception as e:
+    print(f"Error al conectar a la base de datos: {e}")
+
+```
+ ## Crear un Cursor y Ejecutar Consultas
+Un cursor permite interactuar con la base de datos ejecutando consultas SQL.
+```python
+try:
+    cursor = conexion.cursor()
+
+    # Crear una tabla
+    cursor.execute("""
+    CREATE TABLE IF NOT EXISTS empleados (
+        id SERIAL PRIMARY KEY,
+        nombre VARCHAR(100),
+        salario NUMERIC
+    )
+    """)
+    conexion.commit()
+    print("Tabla creada exitosamente")
+except Exception as e:
+    print(f"Error al ejecutar la consulta: {e}")
+
+```
+## Insertar Datos
+```python
+try:
+    cursor.execute("""
+    INSERT INTO empleados (nombre, salario) VALUES (%s, %s)
+    """, ("Juan Perez", 50000))
+    conexion.commit()
+    print("Datos insertados exitosamente")
+except Exception as e:
+    print(f"Error al insertar datos: {e}")
+
+```
+## Consultar Datos
+```python
+try:
+    cursor.execute("SELECT * FROM empleados")
+    filas = cursor.fetchall()
+    for fila in filas:
+        print(fila)
+except Exception as e:
+    print(f"Error al consultar datos: {e}")
+
+```
+
+## Actualizar y Eliminar Datos
+```python
+# Actualizar datos
+try:
+    cursor.execute("""
+    UPDATE empleados SET salario = %s WHERE nombre = %s
+    """, (55000, "Juan Perez"))
+    conexion.commit()
+    print("Datos actualizados exitosamente")
+except Exception as e:
+    print(f"Error al actualizar datos: {e}")
+
+# Eliminar datos
+try:
+    cursor.execute("""
+    DELETE FROM empleados WHERE nombre = %s
+    """, ("Juan Perez",))
+    conexion.commit()
+    print("Datos eliminados exitosamente")
+except Exception as e:
+    print(f"Error al eliminar datos: {e}")
+
+```
+## Cerrar la Conexión
+Es importante cerrar el cursor y la conexión cuando ya no se necesiten.
+```python
+cursor.close()
+conexion.close()
+print("Conexión cerrada")
+
+```
+
+Resumen
+* **PostgreSQL y Python:** Pueden interactuar mediante diversas librerías como psycopg2.
+* **psycopg2:** Permite la conexión, ejecución de consultas, inserción, actualización y eliminación de datos de manera directa.
+
+Estas herramientas y librerías permiten a los desarrolladores trabajar de manera eficiente con bases de datos PostgreSQL desde aplicaciones Python.
 
 
- 
+# Clase 10 - Capa de Datos: Logging y Postgresql - Parte 1
+## Capa de Datos: Logging y PostgreSQL en Python
+
+En el contexto de una aplicación Python que interactúa con una base de datos PostgreSQL, la Capa de Datos se refiere a la parte del código que se encarga de realizar operaciones de lectura y escritura en la base de datos. La implementación de Logging y la integración con PostgreSQL en esta capa son aspectos importantes para garantizar la fiabilidad, seguridad y mantenimiento del sistema. A continuación, te explico cómo se relacionan Logging y PostgreSQL en la Capa de Datos en Python:
+
+
+1. Logging (Registro de Actividades):
+  * Propósito: El Logging se utiliza para registrar información relevante sobre la actividad de la aplicación, como eventos, errores, advertencias o mensajes informativos. Esto es útil para el monitoreo, depuración y análisis del comportamiento de la aplicación.
+  * Implementación en Python: Python proporciona el módulo logging que facilita la implementación de registros en la aplicación. Se pueden configurar diferentes niveles de registro (DEBUG, INFO, WARNING, ERROR, CRITICAL) para controlar qué información se registra.
+  * Beneficios: Al integrar Logging en la Capa de Datos, se pueden registrar las consultas SQL ejecutadas, los resultados obtenidos, los errores encontrados, etc. Esto ayuda a identificar problemas, realizar un seguimiento de las operaciones realizadas en la base de datos y mejorar la trazabilidad del sistema.
+2. Interacción con PostgreSQL:
+  * Conexión a la Base de Datos: Python ofrece librerías como Psycopg, SQLAlchemy y Django ORM para conectarse a una base de datos PostgreSQL desde la Capa de Datos de la aplicación.
+  * Ejecución de Consultas SQL: Las consultas SQL se pueden ejecutar desde Python para realizar operaciones de lectura y escritura en la base de datos. El Logging puede registrar estas consultas y sus resultados para seguimiento y auditoría.
+  * Transacciones y Control de Errores: PostgreSQL admite transacciones, lo que permite agrupar varias operaciones en una única unidad lógica. El manejo de errores en las transacciones se puede registrar mediante Logging para asegurar la integridad de los datos.
+
+Al combinar Logging y PostgreSQL en la Capa de Datos de una aplicación Python, se logra una mayor visibilidad y control sobre las operaciones realizadas en la base de datos, así como una mejor gestión de posibles errores o incidencias. Esto contribuye a la robustez y calidad del sistema, facilitando su mantenimiento y optimización a lo largo del tiempo.
+
+
