@@ -386,4 +386,120 @@ except ZeroDivisionError as e:
 * **Contexto Dinámico:** Aspectos del programa que se determinan durante la ejecución, como instancias de clases, llamadas a funciones y manejo de excepciones.
 Estos conceptos son fundamentales para escribir código Python eficiente, organizado y fácil de mantener.
 
+# Clase 3 - POO Parte 8 - Diseño de clases y Sobrecarga de Operadores
+
+## Componentes de una Clase
+1. **Atributos:** Variables que almacenan el estado de un objeto.
+1. **Métodos:** Funciones que definen el comportamiento de un objeto.
+1. **Constructores:** Métodos especiales que se llaman cuando se crea una instancia de la clase.
+
+## Sobrecarga de Operadores en Python
+La sobrecarga de operadores en Python permite que los operadores estándar, como +, -, *, /, entre otros, tengan un comportamiento especial en las clases definidas por el usuario. Esto significa que se pueden definir métodos especiales en una clase para operar con estos operadores de forma personalizada.
+
+Por ejemplo, al definir el método especial `__add__`, podemos especificar cómo se suman dos objetos de esa clase. De esta manera, se puede personalizar el comportamiento de los operadores para adaptarse a las necesidades específicas de la clase.
+
+En resumen, el diseño de clases en Python es fundamental para la programación orientada a objetos, y la sobrecarga de operadores permite personalizar el comportamiento de los operadores estándar en las clases definidas por el usuario. Esto proporciona flexibilidad y expresividad en el diseño y la implementación de clases en Python.
+
+# Clase 5 - Excepciones
+## Excepciones en Python
+En Python, las excepciones son una forma de manejar errores y situaciones inesperadas que pueden ocurrir durante la ejecución de un programa. Las excepciones permiten que el flujo normal del programa se interrumpa y se maneje el error de manera controlada.
+
+**## ¿Qué es una Excepción?**
+Una excepción es un evento que ocurre durante la ejecución de un programa y que interrumpe el flujo normal de instrucciones. Cuando se produce una excepción, Python genera un objeto de excepción y lo lanza, lo que puede ser capturado y manejado por el programa.
+
+## Jerarquía de Excepciones
+Las excepciones en Python tienen una jerarquía, con BaseException en la raíz y varias excepciones estándar derivadas de ella. Algunas excepciones comunes son:
+* **`Exception:`** Clase base para la mayoría de las excepciones.
+* **`ArithmeticError:`** Clase base para errores numéricos.
+    * **`ZeroDivisionError:`** Error por división por cero.
+    * **`OverflowError:`** Error por operación numérica que excede el rango permitido.
+* **`IndexError`:** Error al intentar acceder a un índice no válido en una lista o secuencia.
+* **`KeyError`:** Error al intentar acceder a una clave no válida en un diccionario.
+* **`ValueError`:** Error cuando una función recibe un argumento del tipo correcto pero con un valor inapropiado.
+* **`TypeError`:** Error cuando una operación o función es aplicada a un objeto de tipo inapropiado.
+
+## Manejo de Excepciones
+El manejo de excepciones en Python se realiza mediante los bloques `try`, `except`, `else` y `finally`.
+
+Estructura básica
+```python
+try:
+    # Código que puede generar una excepción
+    x = 1 / 0
+except ZeroDivisionError:
+    # Código que se ejecuta si ocurre una excepción ZeroDivisionError
+    print("No se puede dividir por cero")
+except Exception as e:
+    # Código que se ejecuta si ocurre cualquier otra excepción
+    print(f"Se produjo un error: {e}")
+else:
+    # Código que se ejecuta si no ocurre ninguna excepción
+    print("La operación se realizó con éxito")
+finally:
+    # Código que se ejecuta siempre, ocurra o no una excepción
+    print("Bloque finally ejecutado")
+
+```
+## Ejemplos de Manejo de Excepciones
+## Manejo de `ZeroDivisionError`
+```python
+try:
+    resultado = 10 / 0
+except ZeroDivisionError:
+    print("Error: No se puede dividir por cero.")
+
+```
+## Manejo de `ValueError`
+```python
+try:
+    numero = int("abc")
+except ValueError:
+    print("Error: No se puede convertir a entero.")
+
+```
+## Manejo de Múltiples Excepciones
+```python
+try:
+    archivo = open('archivo_inexistente.txt', 'r')
+    contenido = archivo.read()
+    numero = int(contenido)
+except FileNotFoundError:
+    print("Error: El archivo no existe.")
+except ValueError:
+    print("Error: No se puede convertir el contenido a entero.")
+except Exception as e:
+    print(f"Error inesperado: {e}")
+finally:
+    print("Bloque finally ejecutado.")
+
+```
+## Excepciones Personalizadas
+Puedes definir tus propias excepciones personalizadas heredando de la clase Exception.
+```python
+class MiExcepcion(Exception):
+    def __init__(self, mensaje):
+        self.mensaje = mensaje
+
+def funcion_que_lanza_excepcion():
+    raise MiExcepcion("Este es un mensaje de error personalizado")
+
+try:
+    funcion_que_lanza_excepcion()
+except MiExcepcion as e:
+    print(f"Se produjo una excepción personalizada: {e.mensaje}")
+
+```
+## Resumen
+* **Excepciones:** Son eventos que interrumpen el flujo normal de un programa.
+* **Manejo de Excepciones:** Uso de bloques try, except, else y finally para manejar errores.
+* **Tipos Comunes de Excepciones:** ZeroDivisionError, ValueError, TypeError, IndexError, KeyError, FileNotFoundError.
+* **Excepciones Personalizadas:** Definición de tus propias excepciones heredando de Exception.
+* **Propagación de Excepciones:** Las excepciones pueden propagarse a través de la pila de llamadas si no se manejan.
+
+El manejo adecuado de excepciones es crucial para crear programas robustos y resistentes a errores.
+
+
+
+
+
  
