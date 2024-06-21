@@ -187,11 +187,203 @@ Hello from Base
 
 * Uso de `super()`: Facilita el uso del método `super()`, permitiendo a las clases llamar a los métodos de sus clases base de manera ordenada y sin problemas.
 
+# CLASE 2 POO Parte 6 Abstract y Static - _parte a_
+## Clases Abstractas
+
+Una clase abstracta es una clase que no puede ser instanciada directamente. Su propósito es servir como una base para otras clases. Las clases abstractas pueden contener métodos abstractos, que son métodos declarados pero que no contienen implementación y deben ser implementados por las clases derivadas.
+Para definir clases abstractas y métodos abstractos en Python, se utiliza el módulo abc (Abstract Base Classes).
+
+```python
+from abc import ABC, abstractmethod
+
+class Animal(ABC):
+    @abstractmethod
+    def hacer_sonido(self):
+        pass
+
+class Perro(Animal):
+    def hacer_sonido(self):
+        return "Guau"
+
+class Gato(Animal):
+    def hacer_sonido(self):
+        return "Miau"
+
+# No puedes instanciar una clase abstracta
+# animal = Animal()  # Esto dará un error
+
+# Pero sí puedes instanciar sus clases derivadas
+perro = Perro()
+gato = Gato()
+
+print(perro.hacer_sonido())  # Guau
+print(gato.hacer_sonido())   # Miau
+
+```
+### Explicación del Ejemplo
+1.	Definición de la Clase Abstracta:
+     * `Animal` es una clase abstracta que hereda de` ABC` (Abstract Base Class).
+     * `hacer_sonido` es un método abstracto, indicado por el decorador `@abstractmethod`, lo que significa que no tiene implementación en la clase Animal y debe ser implementado en las clases derivadas.
+2.	Clases Derivadas:
+     * Perro y Gato son clases que heredan de Animal y proporcionan una implementación concreta del método hacer_sonido.
+3.	Instanciación y Uso: 
+     * No se puede instanciar directamente la clase Animal porque es abstracta.
+     * Se pueden instanciar las clases `Perro` y `Gato`, y llamar a sus métodos `hacer_sonido`.
+
+## Métodos Estáticos
+
+Los métodos estáticos son métodos que pertenecen a una clase pero no a una instancia específica de esa clase. No pueden acceder ni modificar el estado de la instancia (es decir, los atributos de la instancia). En Python, se definen usando el decorador `@staticmethod`.
+
+```python
+class Matematica:
+    @staticmethod
+    def sumar(a, b):
+        return a + b
+
+# Uso del método estático sin instanciar la clase
+resultado = Matematica.sumar(5, 3)
+print(resultado)  # 8
+
+```
+### Explicación del Ejemplo
+**1.	Definición del Método Estático:** `sumar` es un método estático, indicado por el decorador `@staticmethod`. No requiere una instancia de la `clase Matematica` para ser llamado.
+
+**2.	Uso del Método Estático:** Se llama al método estático sumar directamente a través de la clase `Matematica`, sin necesidad de crear una instancia de la clase.
+    
+## Comparación con Métodos de Clase
+Es importante no confundir los métodos estáticos con los métodos de clase. Los métodos de clase tienen acceso a la clase misma, pero no a instancias específicas. Se definen usando el decorador `@classmethod` y reciben un parámetro cls que representa la clase.
+
+
+## Comparación con Métodos de Clase
+Es importante no confundir los métodos estáticos con los métodos de clase. Los métodos de clase tienen acceso a la clase misma, pero no a instancias específicas. Se definen usando el decorador @classmethod y reciben un parámetro cls que representa la clase.
+
+```python
+class Contador:
+    cuenta = 0
+    
+    @classmethod
+    def incrementar(cls):
+        cls.cuenta += 1
+
+# Uso del método de clase
+Contador.incrementar()
+print(Contador.cuenta)  # 1
+
+```
+
+Explicación del Ejemplo
+**1.	Definición del Método de Clase:** incrementar es un método de clase, indicado por el decorador @classmethod. Tiene acceso al atributo de clase cuenta.
+
+**2.	Uso del Método de Clase:** Se llama al método de clase incrementar directamente a través de la clase Contador, y modifica el atributo de clase cuenta.
+
+## Resumen
+**Clases Abstractas: No pueden ser instanciadas directamente y pueden contener métodos abstractos que deben ser implementados por las clases derivadas.**
+
+**Métodos Estáticos: Pertenecen a la clase, no a una instancia específica, y no pueden acceder ni modificar el estado de la instancia.**
+
+**Métodos de Clase: Tienen acceso a la clase misma y pueden modificar los atributos de la clase.**
 
 
 
+# Clase 2 POO Parte 7 Diseño, Constante y contexto estático, _parte b_
 
+##  Diseño de Software en Python
+El diseño de software es el proceso de definir la arquitectura, componentes, interfaces y otros aspectos de un sistema o programa. En Python, el diseño puede ser orientado a objetos (OO), modular, o una combinación de varios enfoques.
 
+## Principios de Diseño
+Como se mencionó anteriormente, al comienzo de esta sección, repasamos conceptos:
 
+**Modularidad:** Dividir el programa en módulos o componentes independientes que puedan ser desarrollados y probados por separado.
+
+**Encapsulamiento:** Ocultar los detalles internos de los objetos y exponer solo lo necesario.
+
+**Herencia:** Permitir que las clases deriven de otras clases para reutilizar código y establecer jerarquías.
+
+**Polimorfismo:** ermitir que los objetos de diferentes clases se traten de la misma manera, basándose en una interfaz común.
+
+### Ejemplo de Diseño Orientado a Objetos
+```python
+class Animal:
+    def __init__(self, nombre):
+        self.nombre = nombre
+    
+    def hacer_sonido(self):
+        raise NotImplementedError("Este método debe ser implementado por la subclase")
+
+class Perro(Animal):
+    def hacer_sonido(self):
+        return "Guau"
+
+class Gato(Animal):
+    def hacer_sonido(self):
+        return "Miau"
+
+animales = [Perro("Rex"), Gato("Mishi")]
+
+for animal in animales:
+    print(f"{animal.nombre} dice {animal.hacer_sonido()}")
+
+```
+##  Constantes en Python
+En Python, las constantes son variables cuyo valor no debe cambiarse una vez asignado. No hay una sintaxis especial para definir constantes, pero por convención, se nombran en mayúsculas.
+
+### Ejemplo de Constantes
+
+```python
+PI = 3.14159
+GRAVEDAD = 9.81
+
+def calcular_circunferencia(radio):
+    return 2 * PI * radio
+
+print(calcular_circunferencia(5))  # 31.4159
+
+```
+## Contexto Estático y Dinámico
+### Contexto Estático
+
+El contexto estático se refiere a aspectos del programa que se determinan en tiempo de compilación o antes de la ejecución. En Python, esto incluye la estructura del código, las definiciones de clases y funciones, y las importaciones de módulos.
+
+Definición de Clases y Funciones: La forma en que se organizan y estructuran las clases y funciones en el código.
+**Importaciones:** Los módulos y librerías que se importan al inicio del script.
+### Ejemplo
+```python
+import math
+
+class Circulo:
+    PI = 3.14159  # Constante definida en contexto estático
+    
+    def __init__(self, radio):
+        self.radio = radio
+    
+    def calcular_area(self):
+        return self.PI * self.radio ** 2
+
+```
+## Contexto Dinámico
+El contexto dinámico se refiere a aspectos del programa que se determinan en tiempo de ejecución. Esto incluye la creación y manipulación de instancias de clases, la ejecución de funciones y métodos, y la asignación de variables.
+
+* **Instancias de Clases:** Objetos creados durante la ejecución.
+* **Llamadas a Métodos y Funciones:** Las operaciones realizadas en tiempo de ejecución.
+* *Manejo de Excepciones: Control de errores en tiempo de ejecución.
+
+### Ejemplo
+```python
+circulo1 = Circulo(5)  # Creación de una instancia en contexto dinámico
+area = circulo1.calcular_area()  # Llamada a un método en contexto dinámico
+print(f"El área del círculo es: {area}")
+
+try:
+    resultado = 10 / 0  # Generará una excepción en tiempo de ejecución
+except ZeroDivisionError as e:
+    print(f"Error: {e}")
+
+```
+### Resumen
+* **Diseño:** Implica organizar el código usando principios como modularidad, encapsulamiento, herencia y polimorfismo.
+* **Constantes:** Variables cuyo valor no debe cambiar, se nombran en mayúsculas por convención.
+* **Contexto Estático:** Aspectos del programa definidos antes de la ejecución, como clases, funciones e importaciones.
+* **Contexto Dinámico:** Aspectos del programa que se determinan durante la ejecución, como instancias de clases, llamadas a funciones y manejo de excepciones.
+Estos conceptos son fundamentales para escribir código Python eficiente, organizado y fácil de mantener.
 
  
