@@ -63,7 +63,7 @@ print(objeto.mostrar_metodos())
 
  **4.	Uso de ClaseDerivada:** Se crea una instancia de ClaseDerivada y se llaman sus métodos para mostrar cómo se combinan las funcionalidades de ambas clases base.
 
-# Clases Padres y Clases Hijas
+##  Clases Padres y Clases Hijas
 
 En la programación orientada a objetos, las clases pueden derivar de otras clases. La clase de la que se deriva se conoce como "clase padre" o "clase base", y la clase que deriva de otra clase se conoce como "clase hija" o "clase derivada". La herencia permite a las clases hijas reutilizar y extender la funcionalidad de las clases padres.
 
