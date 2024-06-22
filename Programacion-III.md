@@ -40,7 +40,7 @@ public void metodoEjemplo(int fijo, String... varargs) {
 }
 ```
 
-**1. Compatibilidad con sobrecarga:** Los métodos con varargs pueden coexistir con otros métodos del mismo nombre pero con diferentes parámetros. La llamada al método se resuelve en tiempo de compilación en función de la firma del método.
+**2. Compatibilidad con sobrecarga:** Los métodos con varargs pueden coexistir con otros métodos del mismo nombre pero con diferentes parámetros. La llamada al método se resuelve en tiempo de compilación en función de la firma del método.
 ```java
 public void metodoEjemplo(int a) {
     // Código del método
@@ -50,7 +50,7 @@ public void metodoEjemplo(int... varargs) {
     // Código del método
 }
 ```
-**1. Tratar los varargs como un array:** Dentro del método, los argumentos varargs se tratan como un array, por lo que puedes recorrerlos usando un bucle for o acceder a elementos específicos por su índice.
+**3. Tratar los varargs como un array:** Dentro del método, los argumentos varargs se tratan como un array, por lo que puedes recorrerlos usando un bucle for o acceder a elementos específicos por su índice.
 
 ### Ejemplo con diferentes tipos de datos:
 ```java
