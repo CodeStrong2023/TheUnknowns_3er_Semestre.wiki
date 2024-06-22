@@ -113,9 +113,13 @@ public class EjemploBoxing {
 ```
 ##  Modificadores de Acceso
 Los modificadores de acceso en Java controlan la visibilidad y el alcance de clases, métodos y variables. Hay cuatro niveles de acceso:
+
 **1. public:** El miembro es accesible desde cualquier otra clase.
+
 **2. protected:** El miembro es accesible dentro de su propio paquete y por las subclases (incluso si están en diferentes paquetes).
+
 **3. default (sin modificador):** El miembro es accesible solo dentro de su propio paquete. Este modificador no se declara explícitamente.
+
 **4. private:** El miembro es accesible solo dentro de su propia clase.
 
 Ejemplo:
@@ -144,6 +148,128 @@ public class EjemploModificadores {
 }
 ```
 En este ejemplo, los campos y métodos tienen diferentes niveles de acceso, lo que controla quién puede acceder a ellos.
+
+## Ejemplo completo de uso de modificadores de acceso
+```java
+// Clase pública accesible desde cualquier lugar
+public class EjemploModificadores {
+    public int publico;        // Campo accesible desde cualquier clase
+    protected int protegido;   // Campo accesible dentro del mismo paquete y subclases
+    int porDefecto;            // Campo accesible solo dentro del mismo paquete
+    private int privado;       // Campo accesible solo dentro de esta clase
+
+    // Constructor público accesible desde cualquier lugar
+    public EjemploModificadores() {
+        this.publico = 1;
+        this.protegido = 2;
+        this.porDefecto = 3;
+        this.privado = 4;
+    }
+
+    // Método público accesible desde cualquier lugar
+    public void metodoPublico() {
+        System.out.println("Método público");
+    }
+
+    // Método protegido accesible dentro del mismo paquete y subclases
+    protected void metodoProtegido() {
+        System.out.println("Método protegido");
+    }
+
+    // Método por defecto accesible solo dentro del mismo paquete
+    void metodoPorDefecto() {
+        System.out.println("Método por defecto");
+    }
+
+    // Método privado accesible solo dentro de esta clase
+    private void metodoPrivado() {
+        System.out.println("Método privado");
+    }
+
+    public void mostrarAccesos() {
+        System.out.println("Acceso desde la misma clase:");
+        System.out.println("publico: " + publico);
+        System.out.println("protegido: " + protegido);
+        System.out.println("porDefecto: " + porDefecto);
+        System.out.println("privado: " + privado);
+    }
+}
+
+// Clase en el mismo paquete que EjemploModificadores
+class OtraClaseMismoPaquete {
+    public void mostrarAccesos() {
+        EjemploModificadores ejemplo = new EjemploModificadores();
+        System.out.println("Acceso desde otra clase en el mismo paquete:");
+        System.out.println("publico: " + ejemplo.publico);
+        System.out.println("protegido: " + ejemplo.protegido);
+        System.out.println("porDefecto: " + ejemplo.porDefecto);
+        // System.out.println("privado: " + ejemplo.privado); // No se puede acceder
+        ejemplo.metodoPublico();
+        ejemplo.metodoProtegido();
+        ejemplo.metodoPorDefecto();
+        // ejemplo.metodoPrivado(); // No se puede acceder
+    }
+}
+
+// Clase en un paquete diferente que extiende EjemploModificadores
+package otro.paquete;
+
+import EjemploModificadores;
+
+public class SubClase extends EjemploModificadores {
+    public void mostrarAccesos() {
+        System.out.println("Acceso desde una subclase en un paquete diferente:");
+        System.out.println("publico: " + publico);
+        System.out.println("protegido: " + protegido);
+        // System.out.println("porDefecto: " + porDefecto); // No se puede acceder
+        // System.out.println("privado: " + privado); // No se puede acceder
+        metodoPublico();
+        metodoProtegido();
+        // metodoPorDefecto(); // No se puede acceder
+        // metodoPrivado(); // No se puede acceder
+    }
+}
+
+// Clase en un paquete diferente sin relación de herencia
+package otro.paquete;
+
+import EjemploModificadores;
+
+public class OtraClaseOtroPaquete {
+    public void mostrarAccesos() {
+        EjemploModificadores ejemplo = new EjemploModificadores();
+        System.out.println("Acceso desde otra clase en un paquete diferente:");
+        System.out.println("publico: " + ejemplo.publico);
+        // System.out.println("protegido: " + ejemplo.protegido); // No se puede acceder
+        // System.out.println("porDefecto: " + ejemplo.porDefecto); // No se puede acceder
+        // System.out.println("privado: " + ejemplo.privado); // No se puede acceder
+        ejemplo.metodoPublico();
+        // ejemplo.metodoProtegido(); // No se puede acceder
+        // ejemplo.metodoPorDefecto(); // No se puede acceder
+        // ejemplo.metodoPrivado(); // No se puede acceder
+    }
+}
+```
+### Explicación
+1. Clase EjemploModificadores:
+* Tiene campos y métodos con diferentes modificadores de acceso.
+* El método mostrarAccesos muestra cómo se pueden acceder los miembros dentro de la misma clase.
+2. Clase OtraClaseMismoPaquete:
+* Muestra cómo se pueden acceder los miembros de EjemploModificadores desde otra clase en el mismo paquete.
+3. Clase SubClase:
+* Está en un paquete diferente y extiende EjemploModificadores.
+* Muestra cómo se pueden acceder los miembros heredados en una subclase en un paquete diferente.
+4. Clase OtraClaseOtroPaquete:
+* Está en un paquete diferente y no tiene relación de herencia con EjemploModificadores.
+* Muestra cómo se pueden acceder los miembros desde una clase en un paquete diferente sin relación de herencia.
+
+### Resumen
+   * public: Accesible desde cualquier lugar.
+   * protected: Accesible dentro del mismo paquete y subclases.
+   * default (sin modificador): Accesible solo dentro del mismo paquete.
+   * private: Accesible solo dentro de la misma clase.
+Estos modificadores de acceso te permiten controlar el nivel de encapsulamiento y visibilidad de los miembros de tus clases, lo que es crucial para diseñar aplicaciones robustas y seguras.
+
 
 
 
