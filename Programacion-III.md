@@ -149,6 +149,8 @@ public class EjemploModificadores {
 ```
 En este ejemplo, los campos y métodos tienen diferentes niveles de acceso, lo que controla quién puede acceder a ellos.
 
+![Snapshot_76](https://github.com/CodeStrong2023/TheUnknowns_3er_Semestre/assets/135784498/a66a8eb0-fe8a-4ff4-82b8-7b39c363d80a)
+
 ## Ejemplo completo de uso de modificadores de acceso
 ```java
 // Clase pública accesible desde cualquier lugar
@@ -269,6 +271,7 @@ public class OtraClaseOtroPaquete {
    * default (sin modificador): Accesible solo dentro del mismo paquete.
    * private: Accesible solo dentro de la misma clase.
 Estos modificadores de acceso te permiten controlar el nivel de encapsulamiento y visibilidad de los miembros de tus clases, lo que es crucial para diseñar aplicaciones robustas y seguras.
+
 
 
 
