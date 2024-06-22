@@ -72,6 +72,8 @@ public class EjemploVarargs {
 
 En este caso, el método `imprimirElementos` tiene un argumento fijo (String mensaje) y un argumento varargs (`double... valores`).
 
+# Clase 3 - forEach, Autoboxing, Unboxing, Modificadores de acceso
+
 
 
 
