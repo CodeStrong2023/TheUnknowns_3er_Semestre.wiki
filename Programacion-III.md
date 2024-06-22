@@ -77,10 +77,73 @@ En este caso, el método `imprimirElementos` tiene un argumento fijo (String men
 En Java, forEach es un método que se utiliza para iterar sobre colecciones de datos, como listas, mapas o conjuntos. Permite recorrer cada elemento de la colección de forma más simple y legible que usando un bucle tradicional. Por ejemplo, puedes usar forEach con listas para realizar operaciones en cada elemento sin necesidad de usar un bucle for.
  
 ```java
+int[] numeros = {1, 2, 3, 4, 5};
 
+for(int numero : numeros) {
+    System.out.println(numero);
+}
+```
+En este caso, el bucle "for each" recorre cada elemento del array "numeros" y lo imprime en la consola.
 
+## Autoboxing y Unboxing
+Autoboxing es la conversión automática que realiza el compilador de un tipo primitivo a su correspondiente objeto envoltorio (wrapper). Unboxing es el proceso inverso, es decir, convertir un objeto envoltorio a su tipo primitivo.
 
+```java
+public class EjemploBoxing {
+    public static void main(String[] args) {
+        // Autoboxing: convertir tipo primitivo a objeto envoltorio
+        int primitivo = 10;
+        Integer objeto = primitivo;  // Equivalente a Integer.valueOf(primitivo)
 
+        // Unboxing: convertir objeto envoltorio a tipo primitivo
+        Integer otroObjeto = new Integer(20);
+        int otroPrimitivo = otroObjeto;  // Equivalente a otroObjeto.intValue()
+
+        // Uso en colecciones
+        List<Integer> lista = new ArrayList<>();
+        lista.add(primitivo);  // Autoboxing
+        int valor = lista.get(0);  // Unboxing
+
+        System.out.println("Primitivo: " + primitivo);
+        System.out.println("Objeto: " + objeto);
+        System.out.println("Otro Primitivo: " + otroPrimitivo);
+        System.out.println("Valor de la lista: " + valor);
+    }
+}
+```
+##  Modificadores de Acceso
+Los modificadores de acceso en Java controlan la visibilidad y el alcance de clases, métodos y variables. Hay cuatro niveles de acceso:
+**1. public:** El miembro es accesible desde cualquier otra clase.
+**2. protected:** El miembro es accesible dentro de su propio paquete y por las subclases (incluso si están en diferentes paquetes).
+**3. default (sin modificador):** El miembro es accesible solo dentro de su propio paquete. Este modificador no se declara explícitamente.
+**4. private:** El miembro es accesible solo dentro de su propia clase.
+
+Ejemplo:
+```java
+public class EjemploModificadores {
+    public int publico;        // Accesible desde cualquier clase
+    protected int protegido;   // Accesible dentro del mismo paquete y subclases
+    int porDefecto;            // Accesible solo dentro del mismo paquete
+    private int privado;       // Accesible solo dentro de esta clase
+
+    public void metodoPublico() {
+        // Código del método público
+    }
+
+    protected void metodoProtegido() {
+        // Código del método protegido
+    }
+
+    void metodoPorDefecto() {
+        // Código del método por defecto
+    }
+
+    private void metodoPrivado() {
+        // Código del método privado
+    }
+}
+
+```
 
 
 
