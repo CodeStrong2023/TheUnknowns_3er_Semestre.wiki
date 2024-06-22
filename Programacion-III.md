@@ -73,6 +73,10 @@ public class EjemploVarargs {
 En este caso, el método `imprimirElementos` tiene un argumento fijo (String mensaje) y un argumento varargs (`double... valores`).
 
 # Clase 3 - forEach, Autoboxing, Unboxing, Modificadores de acceso
+## For Each
+En Java, forEach es un método que se utiliza para iterar sobre colecciones de datos, como listas, mapas o conjuntos. Permite recorrer cada elemento de la colección de forma más simple y legible que usando un bucle tradicional. Por ejemplo, puedes usar forEach con listas para realizar operaciones en cada elemento sin necesidad de usar un bucle for.
+ 
+```java
 
 
 
