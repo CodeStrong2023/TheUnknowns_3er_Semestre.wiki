@@ -142,8 +142,9 @@ public class EjemploModificadores {
         // Código del método privado
     }
 }
-
 ```
+En este ejemplo, los campos y métodos tienen diferentes niveles de acceso, lo que controla quién puede acceder a ellos.
+
 
 
 
