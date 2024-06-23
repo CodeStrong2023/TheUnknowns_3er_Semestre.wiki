@@ -742,7 +742,7 @@ La abstracción en Java permite crear una jerarquía de clases donde las clases 
 
 * **Escalabilidad:** Docker facilita la escalabilidad horizontal al permitir la ejecución de múltiples instancias de contenedores de una aplicación.
 
-En resumen, Docker es una tecnología que simplifica el desarrollo, implementación y administración de aplicaciones al utilizar contenedores para empaquetar y ejecutar aplicaciones de forma aislada y portátil. Espero que esta explicación te haya sido útil. ¿Hay algo más en lo que pueda ayudarte?
+En resumen, Docker es una tecnología que simplifica el desarrollo, implementación y administración de aplicaciones al utilizar contenedores para empaquetar y ejecutar aplicaciones de forma aislada y portátil. 
 
 
 
