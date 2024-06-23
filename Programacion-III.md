@@ -715,6 +715,35 @@ En este ejemplo, la clase `Figura` es una clase abstracta con un método abstrac
 
 La abstracción en Java permite crear una jerarquía de clases donde las clases abstractas definen la estructura general y las subclases implementan detalles específicos. 
 
+# Clase 6 - Una nueva herramienta de trabajo en programación: DOCKER 
+
+**¿Qué es Docker?**
+
+* **Contenedores:** Docker utiliza contenedores para empaquetar y ejecutar aplicaciones junto con todas sus dependencias en un entorno aislado y portátil.
+
+* **Imágenes:** Las imágenes de Docker son plantillas de solo lectura que contienen el sistema operativo, bibliotecas, dependencias y código de una aplicación.
+
+* **Dockerfile:** Un Dockerfile es un archivo de texto que contiene instrucciones para construir una imagen de Docker.
+
+* **Docker Hub:** Es un repositorio de imágenes de Docker públicas y privadas que facilita el intercambio de imágenes y la colaboración entre desarrolladores.
+
+**¿Cómo funciona Docker?**
+
+* **Contenedores y Capas:** Docker utiliza un enfoque de capas para construir imágenes y contenedores. Cada instrucción en un Dockerfile crea una nueva capa en la imagen, lo que permite la reutilización y la eficiencia en el almacenamiento.
+* **Docker Engine:** Es la parte central de Docker que gestiona la creación, ejecución y administración de contenedores. Incluye el Docker daemon, la API de Docker y la interfaz de línea de comandos de Docker (CLI).
+* **Docker Compose:** Es una herramienta que se utiliza para definir y ejecutar aplicaciones Docker multi-contenedor. Permite definir la configuración de la aplicación en un archivo YAML.
+* **Docker Swarm y Kubernetes:** Son herramientas de orquestación de contenedores que permiten administrar y escalar contenedores en clústeres de servidores.
+
+**Beneficios de Docker:**
+
+* **Portabilidad:** Las aplicaciones empaquetadas en contenedores son portátiles y se pueden ejecutar en cualquier entorno compatible con Docker.
+
+* **Eficiencia:** Los contenedores comparten recursos del sistema operativo subyacente, lo que los hace más eficientes en términos de uso de recursos.
+
+* **Escalabilidad:** Docker facilita la escalabilidad horizontal al permitir la ejecución de múltiples instancias de contenedores de una aplicación.
+
+En resumen, Docker es una tecnología que simplifica el desarrollo, implementación y administración de aplicaciones al utilizar contenedores para empaquetar y ejecutar aplicaciones de forma aislada y portátil. Espero que esta explicación te haya sido útil. ¿Hay algo más en lo que pueda ayudarte?
+
 
 
 
