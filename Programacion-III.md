@@ -420,10 +420,76 @@ public class Main {
 ```
 
 En este ejemplo, la clase `Perro` hereda de la clase `Animal` y sobrescribe el método `hacerSonido()` para que un perro haga el sonido "Guau guau" en lugar del sonido genérico de un animal. Al llamar al método `hacerSonido()` en una instancia de Perro, se ejecutará la implementación específica de la subclase.
+
 La sobreescritura es fundamental en la programación orientada a objetos para lograr el polimorfismo, donde un objeto puede comportarse de diferentes maneras según el tipo al que pertenece en tiempo de ejecución.
 
+El polimorfismo en Java es un concepto clave de la programación orientada a objetos que permite a un objeto comportarse de múltiples formas. Esto se logra a través de la capacidad de una clase base para ser referenciada como una clase derivada. En otras palabras, el polimorfismo permite que un objeto de una clase base pueda representar a sus subclases.
 
+Existen dos tipos de polimorfismo en Java: _polimorfismo de sobrecarga (overloading)_ y _polimorfismo de sobreescritura (overriding)_.
 
+* **Polimorfismo de sobrecarga (Overloading):** Se refiere a la capacidad de una clase de tener múltiples métodos con el mismo nombre pero diferentes listas de parámetros. Java determina cuál método llamar en función de la cantidad y tipo de parámetros pasados.
+
+* **Polimorfismo de sobreescritura (Overriding):** Se refiere a la capacidad de una subclase de proporcionar una implementación específica de un método que ya está definido en su superclase. Esto permite que un objeto de la subclase se comporte de manera distinta a su superclase.
+
+Aquí tienes un ejemplo que ilustra el polimorfismo de sobreescritura en Java:
+
+```java
+class Animal {
+    public void hacerSonido() {
+        System.out.println("Sonido genérico de un animal");
+    }
+}
+
+class Perro extends Animal {
+    @Override
+    public void hacerSonido() {
+        System.out.println("Guau guau");
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Animal miPerro = new Perro();
+        miPerro.hacerSonido(); // Imprime: Guau guau
+    }
+}
+```
+En este ejemplo, la clase `Perro` sobrescribe el método `hacerSonido()` de la clase `Animal`. Al crear una instancia de Perro y referenciarla como un objeto de tipo `Animal`, se demuestra el polimorfismo de `sobreescritura`, ya que el método llamado será el de la subclase `Perro`.
+El polimorfismo es una característica poderosa de la programación orientada a objetos que permite escribir un código más flexible, reutilizable y `mantenible`. 
+
+## InstanceOf 
+
+En Java, instanceof es un operador que se utiliza para verificar si un objeto es una instancia de una clase específica, una subclase de esa clase o una clase que implementa una interfaz determinada. El operador instanceof devuelve true si el objeto es una instancia de la clase especificada o de una de sus subclases, y false en caso contrario.
+
+Aquí tienes un ejemplo que ilustra cómo se utiliza el operador instanceof en Java:
+
+```java
+class Animal {
+    // Clase base Animal
+}
+
+class Perro extends Animal {
+    // Subclase Perro que hereda de la clase Animal
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Animal miAnimal = new Perro();
+        
+        if (miAnimal instanceof Animal) {
+            System.out.println("miAnimal es una instancia de la clase Animal");
+        }
+        
+        if (miAnimal instanceof Perro) {
+            System.out.println("miAnimal es una instancia de la clase Perro");
+        }
+    }
+}
+```
+
+En este ejemplo, creamos un objeto `miAnimal` de tipo `Perro`, que es una subclase de `Animal`. Luego, utilizamos el operador `instanceof` para verificar si `miAnimal` es una instancia de la clase `Animal` y de la clase `Perro`. En este caso, ambas comprobaciones serán verdaderas, ya que `miAnimal` es tanto una instancia de la clase `Animal` como de la clase `Perro`.
+
+El operador instanceof es útil para realizar comprobaciones de tipo dinámicas en tiempo de ejecución y para garantizar la correcta manipulación de objetos en situaciones donde la jerarquía de clases es importante.
 
 
 
