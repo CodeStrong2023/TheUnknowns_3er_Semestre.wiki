@@ -380,6 +380,21 @@ public class MiClase {
 En este ejemplo, la variable `variablePrivada` y el método `metodoPrivado` están marcados como `private`, lo que significa que solo pueden ser utilizados dentro de la clase `MiClase`. Intentar acceder a ellos desde fuera de la clase resultará en un error de compilación.
 
 
+Clase 4 Sobreescritura, Polimorfismo y instanceof
+
+Sobreescritura (Override)
+
+En Java, la sobreescritura (override) es un concepto de la programación orientada a objetos que permite a una subclase proporcionar una implementación específica de un método que ya está definido en su superclase. Esto significa que la subclase redefine la implementación de un método heredado de la superclase para adaptarlo a sus propias necesidades.
+Para que la sobreescritura funcione correctamente, se deben cumplir ciertas reglas:
+1. El método en la subclase debe tener el mismo nombre, tipo de retorno y lista de parámetros que el método en la superclase.
+
+2. El modificador de acceso del método en la subclase no puede ser más restrictivo que el modificador de acceso del método en la superclase.
+
+3. El método en la subclase no puede lanzar excepciones nuevas o excepciones más generales que las lanzadas por el método en la superclase.
+
+Aquí tienes un ejemplo que ilustra la sobreescritura de un método en Java:
+
+
 
 
 
