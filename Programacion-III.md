@@ -380,9 +380,9 @@ public class MiClase {
 En este ejemplo, la variable `variablePrivada` y el método `metodoPrivado` están marcados como `private`, lo que significa que solo pueden ser utilizados dentro de la clase `MiClase`. Intentar acceder a ellos desde fuera de la clase resultará en un error de compilación.
 
 
-Clase 4 Sobreescritura, Polimorfismo y instanceof
+# Clase 4 Sobreescritura, Polimorfismo y instanceof
 
-Sobreescritura (Override)
+## Sobreescritura (Override)
 
 En Java, la sobreescritura (override) es un concepto de la programación orientada a objetos que permite a una subclase proporcionar una implementación específica de un método que ya está definido en su superclase. Esto significa que la subclase redefine la implementación de un método heredado de la superclase para adaptarlo a sus propias necesidades.
 Para que la sobreescritura funcione correctamente, se deben cumplir ciertas reglas:
@@ -393,6 +393,34 @@ Para que la sobreescritura funcione correctamente, se deben cumplir ciertas regl
 3. El método en la subclase no puede lanzar excepciones nuevas o excepciones más generales que las lanzadas por el método en la superclase.
 
 Aquí tienes un ejemplo que ilustra la sobreescritura de un método en Java:
+
+```java
+class Animal {
+    public void hacerSonido() {
+        System.out.println("Sonido genérico de un animal");
+    }
+}
+
+class Perro extends Animal {
+    @Override
+    public void hacerSonido() {
+        System.out.println("Guau guau");
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Animal animal = new Animal();
+        animal.hacerSonido(); // Imprime: Sonido genérico de un animal
+        
+        Perro perro = new Perro();
+        perro.hacerSonido(); // Imprime: Guau guau
+    }
+}
+```
+
+En este ejemplo, la clase `Perro` hereda de la clase `Animal` y sobrescribe el método `hacerSonido()` para que un perro haga el sonido "Guau guau" en lugar del sonido genérico de un animal. Al llamar al método `hacerSonido()` en una instancia de Perro, se ejecutará la implementación específica de la subclase.
+La sobreescritura es fundamental en la programación orientada a objetos para lograr el polimorfismo, donde un objeto puede comportarse de diferentes maneras según el tipo al que pertenece en tiempo de ejecución.
 
 
 
