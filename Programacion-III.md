@@ -727,6 +727,10 @@ La abstracción en Java permite crear una jerarquía de clases donde las clases 
 
 * **Docker Hub:** Es un repositorio de imágenes de Docker públicas y privadas que facilita el intercambio de imágenes y la colaboración entre desarrolladores.
 
+![1_3ds-PdxGGMN-ZzJH95_lsA](https://github.com/CodeStrong2023/TheUnknowns_3er_Semestre/assets/135784498/bea0eda8-1a70-45e7-b9a8-6d0349ac24ac)
+
+![docker-engine-1](https://github.com/CodeStrong2023/TheUnknowns_3er_Semestre/assets/135784498/1c0fff7d-d5bb-4e17-a82b-71f1c95900f2)
+
 **¿Cómo funciona Docker?**
 
 * **Contenedores y Capas:** Docker utiliza un enfoque de capas para construir imágenes y contenedores. Cada instrucción en un Dockerfile crea una nueva capa en la imagen, lo que permite la reutilización y la eficiencia en el almacenamiento.
