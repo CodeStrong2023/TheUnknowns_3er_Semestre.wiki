@@ -272,17 +272,112 @@ public class OtraClaseOtroPaquete {
    * private: Accesible solo dentro de la misma clase.
 Estos modificadores de acceso te permiten controlar el nivel de encapsulamiento y visibilidad de los miembros de tus clases, lo que es crucial para diseñar aplicaciones robustas y seguras.
 
+![Snapshot_77](https://github.com/CodeStrong2023/TheUnknowns_3er_Semestre/assets/135784498/65ef42e6-c63b-4a72-ad4c-97e4b667a6b4)
+
+## Modificadores de acceso público
+
+En Java, el modificador de acceso public se utiliza para especificar que un método, clase o variable es accesible desde cualquier otra clase en el mismo proyecto o paquete.
+Cuando se declara un método, clase o variable como public, significa que no hay restricciones en su acceso y cualquier otra clase puede utilizarlo. Aquí tienes un ejemplo de cómo se utiliza el modificador public en Java:
+
+```java
+public class MiClase {
+    public int miVariablePublica;
+    
+    public void miMetodoPublico() {
+        // Código del método
+    }
+}
+
+public class OtraClase {
+    public static void main(String[] args) {
+        MiClase objeto = new MiClase();
+        objeto.miVariablePublica = 10; // Accediendo a la variable pública
+        objeto.miMetodoPublico(); // Llamando al método público
+    }
+}
+```
+En este ejemplo, la clase `MiClase` tiene una variable `miVariablePublica` y un método `miMetodoPublico` declarados como `public`, lo que permite que sean accesibles desde cualquier otra clase en el proyecto.
+
+![Snapshot_78](https://github.com/CodeStrong2023/TheUnknowns_3er_Semestre/assets/135784498/0c0eeade-1408-4ff3-9d25-2b4da3d833ba)
+
+## Modificadores de acceso protected 
+
+En Java, el modificador de acceso protected se utiliza para especificar que un método, variable o clase es accesible dentro del mismo paquete y por subclases (herencia), pero no desde clases fuera del paquete en el que se encuentra.
+Cuando se declara un método, variable o clase como protected, significa que solo las clases dentro del mismo paquete y las subclases (independientemente del paquete en el que se encuentren) pueden acceder a él. Aquí tienes un ejemplo de cómo se utiliza el modificador protected en Java:
+
+```java
+package miPaquete;
+
+public class ClaseProtegida {
+    protected int variableProtegida;
+    
+    protected void metodoProtegido() {
+        // Código del método protegido
+    }
+}
+
+public class SubClase extends ClaseProtegida {
+    public static void main(String[] args) {
+        SubClase subClase = new SubClase();
+        subClase.variableProtegida = 5; // Accediendo a la variable protegida desde la subclase
+        subClase.metodoProtegido(); // Llamando al método protegido desde la subclase
+    }
+}
+```
+En este ejemplo, la clase `ClaseProtegida` tiene una variable `variableProtegida` y un método `metodoProtegido` declarados como `protected`, lo que permite que sean accesibles desde la subclase `SubClase` que hereda de `ClaseProtegida`.
 
 
+![Snapshot_79](https://github.com/CodeStrong2023/TheUnknowns_3er_Semestre/assets/135784498/2e2cacb2-3d8c-4c56-9872-9ac5c258339a)
 
+## Modificador de acceso por default o package
 
+En Java, el modificador de acceso por defecto, también conocido como "default" o "package-private", se aplica cuando no se especifica ningún modificador de acceso. Este modificador restringe el acceso a elementos (clases, métodos o variables) dentro del mismo paquete, lo que significa que solo las clases en el mismo paquete pueden acceder a ellos.
+Aquí tienes un ejemplo que muestra cómo se utiliza el modificador de acceso por defecto en Java:
 
+```java
+package miPaquete;
 
+class ClaseDefault {
+    int variableDefault;
+    
+    void metodoDefault() {
+        // Código del método con acceso por defecto
+    }
+}
 
+public class OtraClase {
+    public static void main(String[] args) {
+        ClaseDefault claseDefault = new ClaseDefault();
+        claseDefault.variableDefault = 10; // Accediendo a la variable con acceso por defecto
+        claseDefault.metodoDefault(); // Llamando al método con acceso por defecto
+    }
+}
+```
+En este ejemplo, la clase `ClaseDefault` no tiene un modificador de acceso especificado, lo que significa que su acceso está restringido al paquete `miPaquete`. La clase `OtraClase`, que está fuera de este paquete, no puede acceder directamente a la clase `ClaseDefault` ni a sus miembros.
 
+![Snapshot_80](https://github.com/CodeStrong2023/TheUnknowns_3er_Semestre/assets/135784498/695cf235-d4c2-47ab-8edc-578714ccb653)
 
+## Modificador de acceso private
 
+En Java, el modificador de acceso private se utiliza para restringir el acceso a variables y métodos dentro de la misma clase en la que se definen. Esto significa que los miembros marcados como private solo son accesibles desde la misma clase y no pueden ser accedidos desde clases externas, ni siquiera desde subclases.
+Aquí tienes un ejemplo que muestra cómo se utiliza el modificador de acceso private en Java:
 
+```java
+public class MiClase {
+    private int variablePrivada;
+    
+    private void metodoPrivado() {
+        // Código del método privado
+    }
+    
+    public static void main(String[] args) {
+        MiClase objeto = new MiClase();
+        objeto.variablePrivada = 10; // Esto generará un error, ya que variablePrivada es privada
+        objeto.metodoPrivado(); // Esto generará un error, ya que metodoPrivado es privado
+    }
+}
+```
+En este ejemplo, la variable `variablePrivada` y el método `metodoPrivado` están marcados como `private`, lo que significa que solo pueden ser utilizados dentro de la clase `MiClase`. Intentar acceder a ellos desde fuera de la clase resultará en un error de compilación.
 
 
 
