@@ -1,5 +1,7 @@
 En esta sección veremos los contenidos aprendidos durante todo el semestre en python.
 
+El IDE utilizado para el lenguaje Python es PyCharm.
+
 # Clase 1 – POO – Herencia múltiple
 ## Programación Orientada a Objetos (POO)
 La programación orientada a objetos es un paradigma de programación que utiliza "objetos" y sus interacciones para diseñar aplicaciones y programas. Los objetos son instancias de clases, que pueden contener datos y métodos para manipular esos datos. Los cuatro principios fundamentales de la POO son:
