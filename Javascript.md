@@ -726,6 +726,162 @@ saludar.apply(persona, ['Hola', '!']);  // 'Hola, me llamo Juan Pérez!'
 
 * **Uso de call y apply:** Permiten invocar funciones con un valor this específico y argumentos individuales (call) o como un array (apply).
 
+# Clase 6, 7, 8 y 9
+
+## Herencia
+La herencia en JavaScript se logra utilizando la palabra clave extends. Esto permite que una clase hija herede métodos y propiedades de una clase padre.
+
+### Ejemplo de Herencia
+
+```javascript
+class Persona {
+    constructor(nombre, edad) {
+        this.nombre = nombre;
+        this.edad = edad;
+    }
+
+    saludar() {
+        console.log(`Hola, me llamo ${this.nombre} y tengo ${this.edad} años`);
+    }
+}
+
+class Estudiante extends Persona {
+    constructor(nombre, edad, grado) {
+        super(nombre, edad);  // Llama al constructor de la clase padre
+        this.grado = grado;
+    }
+
+    estudiar() {
+        console.log(`${this.nombre} está estudiando en el grado ${this.grado}`);
+    }
+}
+
+let estudiante1 = new Estudiante('María', 20, 'Segundo Año');
+estudiante1.saludar();  // 'Hola, me llamo María y tengo 20 años'
+estudiante1.estudiar();  // 'María está estudiando en el grado Segundo Año'
+
+```
+En este ejemplo:
+
+* `Estudiante` hereda de Persona usando extends.
+
+* El método `super` se utiliza en el constructor de Estudiante para llamar al constructor de Persona.
+
+## Métodos Estáticos
+Los métodos estáticos se definen usando la palabra clave static. Estos métodos no se asocian con instancias específicas de la clase, sino con la propia clase.
+
+Ejemplo de Métodos Estáticos
+
+```javascript
+class Matematica {
+    static sumar(a, b) {
+        return a + b;
+    }
+}
+
+console.log(Matematica.sumar(2, 3));  // 5
+
+```
+## Propiedades y Métodos Privados
+Desde ECMAScript 2022, puedes definir propiedades y métodos privados utilizando el prefijo #.
+
+### Ejemplo de Propiedades y Métodos Privados
+
+```javascript
+class Persona {
+    #nombre;
+
+    constructor(nombre) {
+        this.#nombre = nombre;
+    }
+
+    #getNombre() {
+        return this.#nombre;
+    }
+
+    saludar() {
+        console.log(`Hola, me llamo ${this.#getNombre()}`);
+    }
+}
+
+let persona1 = new Persona('Juan');
+persona1.saludar();  // 'Hola, me llamo Juan'
+
+```
+### En este ejemplo:
+
+#nombre y #getNombre son privados y no se pueden acceder fuera de la clase `Persona`.
+
+### Ejemplo Completo
+Aquí un ejemplo completo que incorpora varios de estos conceptos:
+
+```javascript
+class Persona {
+    #nombre;
+
+    constructor(nombre, edad) {
+        this.#nombre = nombre;
+        this.edad = edad;
+    }
+
+    #getNombre() {
+        return this.#nombre;
+    }
+
+    saludar() {
+        console.log(`Hola, me llamo ${this.#getNombre()} y tengo ${this.edad} años`);
+    }
+}
+
+class Estudiante extends Persona {
+    constructor(nombre, edad, grado) {
+        super(nombre, edad);
+        this.grado = grado;
+    }
+
+    estudiar() {
+        console.log(`${this.#getNombre()} está estudiando en el grado ${this.grado}`);
+    }
+}
+
+let estudiante1 = new Estudiante('María', 20, 'Segundo Año');
+estudiante1.saludar();  // 'Hola, me llamo María y tengo 20 años'
+estudiante1.estudiar();  // 'María está estudiando en el grado Segundo Año'
+
+```
+### Resumen
+
+* **Definición de Clases:** Utiliza `class` y `constructor`.
+
+* **Herencia:** Utiliza `extends` y `super`.
+
+* **Métodos Estáticos:** Utiliza la palabra clave `static`.
+
+* **Propiedades y Métodos Privados**: Utiliza el prefijo `#`.
+
+Esta sintaxis hace que el código sea más limpio y fácil de entender, y proporciona una manera más tradicional de manejar la herencia y las propiedades/métodos en JavaScript. 
+
+```javascript
+
+```
+
+
+```javascript
+
+```
+
+
+```javascript
+
+```
+
+
+
+```javascript
+
+```
+
+
 ```javascript
 
 ```
