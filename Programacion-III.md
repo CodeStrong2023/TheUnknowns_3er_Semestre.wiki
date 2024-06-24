@@ -950,13 +950,13 @@ public class Main {
 ```
 ## Beneficios del Manejo de Excepciones
 
-*** Separación de código de manejo de errores:** Permite mantener el código principal separado del código de manejo de errores.
+  ***Separación de código de manejo de errores:** Permite mantener el código principal separado del código de manejo de errores.
 
-*** Mantenimiento:** Facilita el mantenimiento y la lectura del código.
+  ***Mantenimiento:** Facilita el mantenimiento y la lectura del código.
 
-*** Recuperación de errores:** Permite al programa recuperarse de errores inesperados y continuar su ejecución.
+  ***Recuperación de errores:** Permite al programa recuperarse de errores inesperados y continuar su ejecución.
 
-*** Transparencia:** Hace que el código sea más claro en cuanto a las posibles fallas que pueden ocurrir.
+  ***Transparencia:** Hace que el código sea más claro en cuanto a las posibles fallas que pueden ocurrir.
 
 En resumen, las excepciones en Java son una herramienta poderosa para manejar errores y condiciones excepcionales de una manera controlada y predecible, mejorando la robustez y mantenibilidad del código.
 
