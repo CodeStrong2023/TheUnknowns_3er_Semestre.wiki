@@ -467,7 +467,7 @@ console.log(persona.nacionalidad);       // "Española"
 console.log(persona["estadoCivil"]);     // "Soltero"
 
 ```
-## ##  Cómo eliminar propiedades
+##  Cómo eliminar propiedades
 Puedes eliminar propiedades de un objeto utilizando el operador ``delete``.
 
 ```javascript
@@ -551,7 +551,7 @@ console.log(JSON.stringify(persona)); // '{"nombre":"Juan","edad":30,"nacionalid
   * ****JSON.stringify():**** Convierte un objeto en una cadena JSON.
 
 
-
+# Clase 5 Objetos Parte 2
 
 
 
