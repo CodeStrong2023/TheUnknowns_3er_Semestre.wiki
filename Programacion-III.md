@@ -961,3 +961,4 @@ public class Main {
 En resumen, las excepciones en Java son una herramienta poderosa para manejar errores y condiciones excepcionales de una manera controlada y predecible, mejorando la robustez y mantenibilidad del código.
 
 
+![png-transparent-exception-handling-java-class-hierarchy-method-static-variable-exception-angle-text-rectangle](https://github.com/CodeStrong2023/TheUnknowns_3er_Semestre/assets/135784498/16409c92-47e5-4016-a5a1-ac72526c74da)
