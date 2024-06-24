@@ -846,12 +846,118 @@ public class Main {
 
 En resumen, las interfaces en Java son una herramienta poderosa para definir contratos y promover la reutilización y flexibilidad del código.
 
+# Clase 8 - Excepciones en Java
 
+Las excepciones en Java son un mecanismo que permite manejar errores y otras condiciones excepcionales en un programa de manera controlada. Aquí tienes una explicación detallada sobre cómo funcionan las excepciones en Java y cómo se utilizan:
 
+## Conceptos Básicos
+Una excepción es un evento que interrumpe el flujo normal de la ejecución de un programa. Las excepciones pueden ser lanzadas por la propia máquina virtual de Java (JVM) o por el código del programa. Hay dos tipos principales de excepciones en Java:
 
+1. **Checked Exceptions (Excepciones comprobadas):** Son excepciones que el compilador de Java obliga a manejar o declarar. Ejemplos incluyen IOException, SQLException, etc.
 
+2. **Unchecked Exceptions (Excepciones no comprobadas):** Son excepciones que no están obligadas a ser manejadas o declaradas por el compilador. Incluyen RuntimeException y sus subclases, como NullPointerException, ArrayIndexOutOfBoundsException, etc.
 
+## Manejo de Excepciones
+Para manejar excepciones en Java, se utilizan bloques `try`, `catch`, `finally`, y la palabra clave `throw`.
 
+## Bloque try-catch
+Un bloque `try` se utiliza para envolver el código que puede lanzar una excepción. Si se lanza una excepción dentro del bloque `try`, se transfiere el control al bloque catch correspondiente. Aquí tienes un ejemplo:
 
+```java
+try {
+    int result = 10 / 0;  // Esto lanzará una ArithmeticException
+} catch (ArithmeticException e) {
+    System.out.println("No se puede dividir por cero");
+}
+
+```
+
+## Bloque finally
+El bloque `finally` contiene código que se ejecuta siempre, independientemente de si se lanza una excepción o no. Es útil para liberar recursos como archivos o conexiones de red. Aquí tienes un ejemplo:
+
+```java
+try {
+    int result = 10 / 0;
+} catch (ArithmeticException e) {
+    System.out.println("No se puede dividir por cero");
+} finally {
+    System.out.println("Este bloque siempre se ejecuta");
+}
+
+```
+
+## Lanzamiento de Excepciones
+La palabra clave throw se utiliza para lanzar una excepción explícitamente. Aquí tienes un ejemplo:
+
+```java
+public void checkAge(int age) {
+    if (age < 18) {
+        throw new IllegalArgumentException("La edad debe ser 18 o mayor");
+    }
+}
+
+```
+
+## Declaración de Excepciones
+Para las checked exceptions, un método debe declarar que puede lanzar una excepción utilizando la palabra clave throws. Aquí tienes un ejemplo:
+```java
+public void readFile(String fileName) throws IOException {
+    FileReader file = new FileReader(fileName);
+    BufferedReader fileInput = new BufferedReader(file);
+    
+    // Lectura del archivo
+    fileInput.close();
+}
+```
+## Jerarquía de Excepciones
+Todas las excepciones en Java son subclases de la clase Throwable. Aquí tienes una vista simplificada de la jerarquía:
+
+* Throwable
+* Exception
+  * IOException
+  * SQLException
+  * RuntimeException
+     * NullPointerException
+     * ArithmeticException
+* Error
+  * OutOfMemoryError
+  * StackOverflowError
+
+## Crear Excepciones Personalizadas
+Puedes crear tus propias excepciones personalizadas extendiendo la clase `Exception` o `RuntimeException`. Aquí tienes un ejemplo:
+
+```java
+public class MiExcepcionPersonalizada extends Exception {
+    public MiExcepcionPersonalizada(String mensaje) {
+        super(mensaje);
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        try {
+            lanzarExcepcion();
+        } catch (MiExcepcionPersonalizada e) {
+            System.out.println(e.getMessage());
+        }
+    }
+
+    public static void lanzarExcepcion() throws MiExcepcionPersonalizada {
+        throw new MiExcepcionPersonalizada("Esto es una excepción personalizada");
+    }
+}
+
+```
+## Beneficios del Manejo de Excepciones
+
+*** Separación de código de manejo de errores:** Permite mantener el código principal separado del código de manejo de errores.
+
+*** Mantenimiento:** Facilita el mantenimiento y la lectura del código.
+
+*** Recuperación de errores:** Permite al programa recuperarse de errores inesperados y continuar su ejecución.
+
+*** Transparencia:** Hace que el código sea más claro en cuanto a las posibles fallas que pueden ocurrir.
+
+En resumen, las excepciones en Java son una herramienta poderosa para manejar errores y condiciones excepcionales de una manera controlada y predecible, mejorando la robustez y mantenibilidad del código.
 
 
