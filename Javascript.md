@@ -411,6 +411,149 @@ console.log(concatenar("Hola", "Mundo")); // "Hola Mundo"
 
 ```
 
+# # Clase 4 - Objetos Parte 1
+
+## ## ¿Qué son los objetos en JavaScript?
+En JavaScript, un objeto es una colección de propiedades, y una propiedad es una asociación entre un nombre (o clave) y un valor. Los objetos en JavaScript pueden contener cualquier combinación de tipos de datos, incluidos otros objetos y funciones.
+
+## ## Cómo crear objetos
+Puedes crear objetos utilizando la sintaxis literal de objetos {} o el constructor Object.
+
+### ### Sintaxis literal de objetos
+
+```javascript
+let persona = {
+    nombre: "Juan",
+    edad: 30,
+    profesion: "Desarrollador"
+};
+
+```
+
+Constructor ``Object``
+
+```javascript
+let persona = new Object();
+persona.nombre = "Juan";
+persona.edad = 30;
+persona.profesion = "Desarrollador";
+
+```
+## ## Cómo acceder a las propiedades
+Puedes acceder a las propiedades de un objeto utilizando la notación de punto (.) o la notación de corchetes ([]).
+
+### ### Notación de punto
+
+```javascript
+console.log(persona.nombre); // "Juan"
+console.log(persona.edad);   // 30
+
+```
+### ### Notación de corchetes
+
+```javascript
+console.log(persona["nombre"]); // "Juan"
+console.log(persona["edad"]);   // 30
+
+```
+## ## Cómo agregar propiedades
+Puedes agregar nuevas propiedades a un objeto en cualquier momento utilizando la notación de punto o la notación de corchetes.
+
+```javascript
+persona.nacionalidad = "Española";       // Notación de punto
+persona["estadoCivil"] = "Soltero";      // Notación de corchetes
+
+console.log(persona.nacionalidad);       // "Española"
+console.log(persona["estadoCivil"]);     // "Soltero"
+
+```
+## ##  Cómo eliminar propiedades
+Puedes eliminar propiedades de un objeto utilizando el operador ``delete``.
+
+```javascript
+delete persona.profesion;
+console.log(persona.profesion); // undefined
+
+```
+## ## Imprimir objetos
+Existen varias formas de imprimir objetos en JavaScript, incluidas ``Object.values()`` y ``JSON.stringify()``.
+
+### ### Object.values()
+
+``Object.values()`` devuelve un arreglo de los valores de las propiedades de un objeto.
+
+```javascript
+let valores = Object.values(persona);
+console.log(valores); // ["Juan", 30, "Española", "Soltero"]
+
+```
+
+### ### JSON.stringify()
+
+``JSON.stringify()`` convierte un objeto en una cadena JSON, que es una representación de texto del objeto.
+
+```javascript
+let cadenaJSON = JSON.stringify(persona);
+console.log(cadenaJSON); // '{"nombre":"Juan","edad":30,"nacionalidad":"Española","estadoCivil":"Soltero"}'
+
+```
+
+### ### Ejemplo completo
+Aquí tienes un ejemplo completo que muestra cómo crear un objeto, acceder a sus propiedades, agregar y eliminar propiedades, y cómo imprimir el objeto utilizando ``Object.values()`` y ``JSON.stringify()``.
+
+```javascript
+// Crear un objeto utilizando la sintaxis literal
+let persona = {
+    nombre: "Juan",
+    edad: 30,
+    profesion: "Desarrollador"
+};
+
+// Acceder a las propiedades
+console.log(persona.nombre);     // "Juan"
+console.log(persona["edad"]);    // 30
+
+// Agregar propiedades
+persona.nacionalidad = "Española";
+persona["estadoCivil"] = "Soltero";
+
+// Imprimir el objeto con Object.values()
+let valores = Object.values(persona);
+console.log(valores);            // ["Juan", 30, "Desarrollador", "Española", "Soltero"]
+
+// Imprimir el objeto con JSON.stringify()
+let cadenaJSON = JSON.stringify(persona);
+console.log(cadenaJSON);         // '{"nombre":"Juan","edad":30,"profesion":"Desarrollador","nacionalidad":"Española","estadoCivil":"Soltero"}'
+
+// Eliminar una propiedad
+delete persona.profesion;
+console.log(persona.profesion);  // undefined
+
+// Imprimir el objeto nuevamente para ver los cambios
+console.log(JSON.stringify(persona)); // '{"nombre":"Juan","edad":30,"nacionalidad":"Española","estadoCivil":"Soltero"}'
+
+```
+
+## ## Resumen
+
+* ****Crear objetos:**** Puedes crear objetos utilizando la sintaxis literal {} o el constructor Object.
+
+* ****Acceder a propiedades:**** Utiliza la notación de punto (.) o la notación de corchetes ([]).
+
+* ****Agregar propiedades:**** Puedes agregar nuevas propiedades en cualquier momento.
+
+* ****Eliminar propiedades:**** Utiliza el operador delete.
+
+* ****Imprimir objetos:****
+
+  * ****Object.values():**** Devuelve un arreglo de los valores de las propiedades de un objeto.
+
+  * ****JSON.stringify():**** Convierte un objeto en una cadena JSON.
+
+
+
+
+
 
 
 ```javascript
@@ -424,9 +567,19 @@ console.log(concatenar("Hola", "Mundo")); // "Hola Mundo"
 ```
 
 
+
+
 ```javascript
 
 ```
+
+
+
+
+```javascript
+
+```
+
 
 
 ```javascript
