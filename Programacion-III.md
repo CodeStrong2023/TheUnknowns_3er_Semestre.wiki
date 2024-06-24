@@ -1,4 +1,6 @@
-En esta sección veremos los temas aprendidos durante el primer semestre en la clase de Programación III
+En esta sección veremos los temas aprendidos durante el primer semestre en la clase de Programación III.
+
+El IDE utilizado para el lenguaje Java es Apache NetBeans.
 
 # Clase 2 Bloques y mucho más
 ## Argumentos variables
