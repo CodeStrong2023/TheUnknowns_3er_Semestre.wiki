@@ -238,8 +238,197 @@ listaCompras.forEach(item => {
 
 ```
 
+# Clase 3 - Funciones
+
+## Funciones en JavaScript
+Las funciones son bloques de código reutilizables que realizan una tarea específica. Puedes definir funciones usando la palabra clave function o mediante funciones flecha (=>).
+
+## Palabra return
+La palabra clave return se utiliza para devolver un valor desde una función. Cuando una función encuentra un return, la ejecución de la función se detiene y se devuelve el valor especificado.
+
+```javascript
+function suma(a, b) {
+    return a + b;
+}
+
+let resultado = suma(5, 3);
+console.log(resultado); // 8
+
+```
+## Funciones de Tipo Expresión
+Las funciones de tipo expresión son funciones asignadas a una variable. No tienen un nombre propio y se llaman mediante la variable a la que están asignadas.
+
+```javascript
+let suma = function(a, b) {
+    return a + b;
+};
+
+console.log(suma(5, 3)); // 8
+
+```
+## Funciones Autoinvocadas (IIFE - Immediately Invoked Function Expressions)
+Las IIFE son funciones que se ejecutan inmediatamente después de ser definidas. Esto se logra envolviendo la función en paréntesis y luego agregando () al final.
+
+```javascript
+(function() {
+    console.log("Esto es una IIFE");
+})(); // Esto es una IIFE
+
+```
+
+## Tipos de Datos en una Función
+Las funciones en JavaScript pueden recibir y devolver cualquier tipo de dato: números, cadenas, booleanos, objetos, arreglos, funciones, etc.
+```javascript
+function procesarDatos(dato) {
+    return `Tipo de dato: ${typeof dato}`;
+}
+
+console.log(procesarDatos(42)); // Tipo de dato: number
+console.log(procesarDatos("Hola")); // Tipo de dato: string
+
+```
+## Funciones Flecha
+Las funciones flecha son una forma concisa de escribir funciones introducidas en ES6. No tienen su propio this y son más breves.
+
+```javascript
+const suma = (a, b) => a + b;
+
+console.log(suma(5, 3)); // 8
+
+```
+## Argumentos y Parámetros
+* **Parámetros:** Son variables en la declaración de la función.
+* **Argumentos:** Son los valores reales que se pasan a la función cuando se invoca.
+
+```javascript
+function saludar(nombre) { // nombre es un parámetro
+    return `Hola, ${nombre}!`;
+}
+
+console.log(saludar("Juan")); // "Juan" es un argumento
+
+```
+## Concepto hoisting
+El hoisting es un comportamiento de JavaScript en el que las declaraciones de variables y funciones se mueven al principio de su contexto antes de que se ejecute el código. Solo las declaraciones se elevan, no las inicializaciones.
+
+```javascript
+console.log(suma(5, 3)); // 8
+
+function suma(a, b) {
+    return a + b;
+}
+
+// Con funciones de tipo expresión, el hoisting no aplica de la misma manera:
+console.log(suma); // undefined
+
+var suma = function(a, b) {
+    return a + b;
+};
+
+```
+**Paso por Valor y Paso por Referencia**
+
+* **Paso por Valor:** Los tipos primitivos (números, cadenas, booleanos, `null`, `undefined`, `symbol`) se pasan por valor. Esto significa que se pasa una copia del valor a la función.
+
+```javascript
+function modificarValor(x) {
+    x = 10;
+}
+
+let a = 5;
+modificarValor(a);
+console.log(a); // 5
+
+```
+
+* **Paso por Referencia:** Los objetos (incluyendo arreglos y funciones) se pasan por referencia. Esto significa que se pasa una referencia al objeto original, no una copia.
+
+```javascript
+function modificarObjeto(obj) {
+    obj.prop = "nuevo valor";
+}
+
+let miObjeto = { prop: "valor original" };
+modificarObjeto(miObjeto);
+console.log(miObjeto.prop); // "nuevo valor"
+
+```
+Ejemplo Completo
+Acá hay un ejemplo que combina varios de estos conceptos:
+```javascript
+// Función de tipo declaración
+function multiplicar(a, b) {
+    return a * b;
+}
+
+// Función de tipo expresión
+let dividir = function(a, b) {
+    return a / b;
+};
+
+// Función autoinvocada (IIFE)
+(function() {
+    console.log("Esto es una IIFE");
+})();
+
+// Función flecha
+const restar = (a, b) => a - b;
+
+// Uso de return
+function cuadrado(num) {
+    return num * num;
+}
+
+// Paso por valor
+let x = 10;
+function cambiarValor(valor) {
+    valor = 20;
+}
+cambiarValor(x);
+console.log(x); // 10
+
+// Paso por referencia
+let objeto = { propiedad: 10 };
+function cambiarPropiedad(obj) {
+    obj.propiedad = 20;
+}
+cambiarPropiedad(objeto);
+console.log(objeto.propiedad); // 20
+
+// Hoisting
+console.log(sumar(2, 3)); // 5
+
+function sumar(a, b) {
+    return a + b;
+}
+
+// Argumentos y parámetros
+function concatenar(cadena1, cadena2) {
+    return cadena1 + " " + cadena2;
+}
+
+console.log(concatenar("Hola", "Mundo")); // "Hola Mundo"
+
+```
 
 
 
+```javascript
+
+```
 
 
+
+```javascript
+
+```
+
+
+```javascript
+
+```
+
+
+```javascript
+
+```
