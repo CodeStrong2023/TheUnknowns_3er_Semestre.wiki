@@ -1,4 +1,5 @@
-En esta seccion de la wiki daremos una breve explicación de cada tema visto durante el cursado del tercer semestre en la carrera de Tecnicatura Universitaria en Programación - UTN sede San Rafael. 
+En esta seccion de la wiki daremos una breve explicación de cada tema visto durante el cursado. 
+
 El IDE utilizado para el lenguaje Javascript es VSC.
 
 # Clase 1 - Ciclos
