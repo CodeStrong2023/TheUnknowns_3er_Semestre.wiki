@@ -411,15 +411,15 @@ console.log(concatenar("Hola", "Mundo")); // "Hola Mundo"
 
 ```
 
-# # Clase 4 - Objetos Parte 1
+#Clase 4 - Objetos Parte 1
 
-## ## ¿Qué son los objetos en JavaScript?
+## ¿Qué son los objetos en JavaScript?
 En JavaScript, un objeto es una colección de propiedades, y una propiedad es una asociación entre un nombre (o clave) y un valor. Los objetos en JavaScript pueden contener cualquier combinación de tipos de datos, incluidos otros objetos y funciones.
 
-## ## Cómo crear objetos
+## Cómo crear objetos
 Puedes crear objetos utilizando la sintaxis literal de objetos {} o el constructor Object.
 
-### ### Sintaxis literal de objetos
+### Sintaxis literal de objetos
 
 ```javascript
 let persona = {
@@ -439,24 +439,24 @@ persona.edad = 30;
 persona.profesion = "Desarrollador";
 
 ```
-## ## Cómo acceder a las propiedades
+## Cómo acceder a las propiedades
 Puedes acceder a las propiedades de un objeto utilizando la notación de punto (.) o la notación de corchetes ([]).
 
-### ### Notación de punto
+### Notación de punto
 
 ```javascript
 console.log(persona.nombre); // "Juan"
 console.log(persona.edad);   // 30
 
 ```
-### ### Notación de corchetes
+### Notación de corchetes
 
 ```javascript
 console.log(persona["nombre"]); // "Juan"
 console.log(persona["edad"]);   // 30
 
 ```
-## ## Cómo agregar propiedades
+## Cómo agregar propiedades
 Puedes agregar nuevas propiedades a un objeto en cualquier momento utilizando la notación de punto o la notación de corchetes.
 
 ```javascript
@@ -475,10 +475,10 @@ delete persona.profesion;
 console.log(persona.profesion); // undefined
 
 ```
-## ## Imprimir objetos
+## Imprimir objetos
 Existen varias formas de imprimir objetos en JavaScript, incluidas ``Object.values()`` y ``JSON.stringify()``.
 
-### ### Object.values()
+### Object.values()
 
 ``Object.values()`` devuelve un arreglo de los valores de las propiedades de un objeto.
 
@@ -488,7 +488,7 @@ console.log(valores); // ["Juan", 30, "Española", "Soltero"]
 
 ```
 
-### ### JSON.stringify()
+### JSON.stringify()
 
 ``JSON.stringify()`` convierte un objeto en una cadena JSON, que es una representación de texto del objeto.
 
@@ -498,7 +498,7 @@ console.log(cadenaJSON); // '{"nombre":"Juan","edad":30,"nacionalidad":"Español
 
 ```
 
-### ### Ejemplo completo
+### Ejemplo completo
 Aquí tienes un ejemplo completo que muestra cómo crear un objeto, acceder a sus propiedades, agregar y eliminar propiedades, y cómo imprimir el objeto utilizando ``Object.values()`` y ``JSON.stringify()``.
 
 ```javascript
@@ -534,7 +534,7 @@ console.log(JSON.stringify(persona)); // '{"nombre":"Juan","edad":30,"nacionalid
 
 ```
 
-## ## Resumen
+## Resumen
 
 * ****Crear objetos:**** Puedes crear objetos utilizando la sintaxis literal {} o el constructor Object.
 
