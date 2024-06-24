@@ -553,33 +553,187 @@ console.log(JSON.stringify(persona)); // '{"nombre":"Juan","edad":30,"nacionalid
 
 # Clase 5 Objetos Parte 2
 
+## Métodos get y set
+Los métodos get y set se utilizan en JavaScript para definir propiedades en un objeto que actúan como funciones pero se acceden como propiedades. Esto permite controlar el acceso a las propiedades del objeto.
 
+Ejemplo de get y set:
 
+```javascript
+class Persona {
+    constructor(nombre, edad) {
+        this._nombre = nombre;  // Propiedad privada (convención con guión bajo)
+        this._edad = edad;
+    }
+
+    get nombre() {
+        return this._nombre;
+    }
+
+    set nombre(nuevoNombre) {
+        this._nombre = nuevoNombre;
+    }
+
+    get edad() {
+        return this._edad;
+    }
+
+    set edad(nuevaEdad) {
+        if (nuevaEdad > 0) {
+            this._edad = nuevaEdad;
+        } else {
+            console.log('Edad no válida');
+        }
+    }
+}
+
+let persona = new Persona('Juan', 30);
+console.log(persona.nombre);  // 'Juan'
+persona.nombre = 'Pedro';
+console.log(persona.nombre);  // 'Pedro'
+persona.edad = 25;
+console.log(persona.edad);  // 25
+
+```
+
+## Constructores de Objetos
+En JavaScript, los constructores de objetos son funciones que se utilizan para crear instancias de objetos. Los constructores se definen utilizando la palabra clave class (desde ECMAScript 6) o como funciones constructoras tradicionales.
+
+### Ejemplo de constructor usando `class`:
+
+```javascript
+class Persona {
+    constructor(nombre, edad) {
+        this.nombre = nombre;
+        this.edad = edad;
+    }
+}
+
+let persona1 = new Persona('Juan', 30);
+console.log(persona1.nombre);  // 'Juan'
+console.log(persona1.edad);  // 30
+
+```
+Ejemplo de constructor tradicional:
+
+```javascript
+function Persona(nombre, edad) {
+    this.nombre = nombre;
+    this.edad = edad;
+}
+
+let persona1 = new Persona('Juan', 30);
+console.log(persona1.nombre);  // 'Juan'
+console.log(persona1.edad);  // 30
+
+```
+## Agregar Métodos al Constructor del Objeto
+Puedes agregar métodos a los objetos creados por un constructor directamente dentro del constructor o utilizando el prototipo del constructor.
+
+Ejemplo agregando métodos dentro del constructor:
+
+```javascript
+function Persona(nombre, edad) {
+    this.nombre = nombre;
+    this.edad = edad;
+
+    this.saludar = function() {
+        console.log(`Hola, me llamo ${this.nombre}`);
+    };
+}
+
+let persona1 = new Persona('Juan', 30);
+persona1.saludar();  // 'Hola, me llamo Juan'
+
+```
+Ejemplo agregando métodos usando el prototipo:
+
+```javascript
+function Persona(nombre, edad) {
+    this.nombre = nombre;
+    this.edad = edad;
+}
+
+Persona.prototype.saludar = function() {
+    console.log(`Hola, me llamo ${this.nombre}`);
+};
+
+let persona1 = new Persona('Juan', 30);
+persona1.saludar();  // 'Hola, me llamo Juan'
+
+```
+## El Uso de prototype
+El prototype en JavaScript es un mecanismo mediante el cual los objetos en JavaScript heredan características unos de otros. Cada función constructora tiene una propiedad prototype que se utiliza para añadir métodos y propiedades que deben estar disponibles en todas las instancias del objeto creado por esa función constructora.
+
+Ejemplo de `prototype`:
+
+```javascript
+function Persona(nombre, edad) {
+    this.nombre = nombre;
+    this.edad = edad;
+}
+
+Persona.prototype.saludar = function() {
+    console.log(`Hola, me llamo ${this.nombre}`);
+};
+
+let persona1 = new Persona('Juan', 30);
+persona1.saludar();  // 'Hola, me llamo Juan'
+
+```
+## El Uso de call y apply
+Los métodos `call` y `apply` son métodos de las funciones en JavaScript que permiten establecer el valor de `this` en el contexto de la función y ejecutar la función con un contexto `this` específico y argumentos.
+
+## Uso de call:
+El método call llama a una función con un valor `this` y argumentos proporcionados individualmente.
+
+```javascript
+function saludar(saludo, signo) {
+    console.log(`${saludo}, me llamo ${this.nombre} ${this.apellido} ${signo}`);
+}
+
+let persona = {
+    nombre: 'Juan',
+    apellido: 'Pérez'
+};
+
+saludar.call(persona, 'Hola', '!');  // 'Hola, me llamo Juan Pérez!'
+
+```
+## Uso de apply:
+El método `apply` llama a una función con un valor this y argumentos proporcionados como un array (o un objeto similar a un array).
+
+```javascript
+function saludar(saludo, signo) {
+    console.log(`${saludo}, me llamo ${this.nombre} ${this.apellido} ${signo}`);
+}
+
+let persona = {
+    nombre: 'Juan',
+    apellido: 'Pérez'
+};
+
+saludar.apply(persona, ['Hola', '!']);  // 'Hola, me llamo Juan Pérez!'
+
+```
+### Resumen
+
+* **Métodos get y set:** Permiten acceder y modificar propiedades de un objeto como si fueran variables públicas, pero con control sobre el acceso.
+* **Constructores de objetos:** Funciones que crean instancias de objetos, definidos con class o funciones constructoras tradicionales.
+
+* **Agregar métodos al constructor del objeto:** Métodos pueden ser agregados directamente en el constructor o mediante el prototype.
+
+* **Uso de prototype:** Permite añadir métodos y propiedades que están disponibles en todas las instancias de un objeto.
+
+* **Uso de call y apply:** Permiten invocar funciones con un valor this específico y argumentos individuales (call) o como un array (apply).
 
 ```javascript
 
 ```
 
 
-
 ```javascript
 
 ```
-
-
-
-
-```javascript
-
-```
-
-
-
-
-```javascript
-
-```
-
 
 
 ```javascript
