@@ -748,11 +748,103 @@ La abstracción en Java permite crear una jerarquía de clases donde las clases 
 
 En resumen, Docker es una tecnología que simplifica el desarrollo, implementación y administración de aplicaciones al utilizar contenedores para empaquetar y ejecutar aplicaciones de forma aislada y portátil. 
 
+# Clase 7 - Interfaces en Java
 
+El manejo de interfaces en Java es un tema fundamental en la programación orientada a objetos. Una interfaz en Java es una referencia abstracta que es utilizada para especificar un comportamiento que las clases deben implementar. Aquí hay una explicación detallada sobre cómo funcionan y cómo se utilizan las interfaces en Java:
 
+Definición de una interfaz
+Una interfaz en Java se define utilizando la palabra clave interface. Una interfaz puede contener métodos abstractos (métodos sin cuerpo) y desde Java 8, también puede contener métodos con implementación (default y static). Aquí tienes un ejemplo básico:
 
+```java
+public interface Animal {
+    void makeSound();  // Método abstracto
+}
 
+```
+## Implementación de una interfaz
+Una clase que implementa una interfaz debe proporcionar implementaciones para todos los métodos abstractos definidos en la interfaz. Se utiliza la palabra clave implements para indicar que una clase implementa una interfaz. Aquí tienes un ejemplo:
+```java
+public class Dog implements Animal {
+    @Override
+    public void makeSound() {
+        System.out.println("Woof");
+    }
+}
 
+```
+
+## Interfaces con métodos default y static
+Desde Java 8, las interfaces pueden tener métodos con implementación. Los métodos default son métodos de instancia que pueden tener una implementación por defecto, y los métodos static son métodos estáticos de la interfaz. Aquí tienes un ejemplo:
+
+```java
+public interface Animal {
+    void makeSound();  // Método abstracto
+
+    default void sleep() {
+        System.out.println("Zzz");
+    }
+
+    static void info() {
+        System.out.println("This is an animal");
+    }
+}
+
+```
+## Herencia múltiple a través de interfaces
+Una clase en Java puede implementar múltiples interfaces, lo que permite una forma de herencia múltiple. Aquí tienes un ejemplo:
+
+```java
+public interface Animal {
+    void makeSound();
+}
+
+public interface Pet {
+    void play();
+}
+
+public class Dog implements Animal, Pet {
+    @Override
+    public void makeSound() {
+        System.out.println("Woof");
+    }
+
+    @Override
+    public void play() {
+        System.out.println("The dog is playing");
+    }
+}
+
+```
+## Uso de interfaces como tipos
+Las interfaces pueden ser utilizadas como tipos para variables, parámetros de métodos y valores de retorno. Esto permite la programación orientada a interfaces, promoviendo el uso de abstracciones en lugar de implementaciones concretas. Aquí tienes un ejemplo:
+
+```java
+public class Zoo {
+    public void makeAnimalSound(Animal animal) {
+        animal.makeSound();
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Animal dog = new Dog();
+        Zoo zoo = new Zoo();
+        zoo.makeAnimalSound(dog);  // Salida: Woof
+    }
+}
+
+```
+## Beneficios del uso de interfaces
+
+**1. Abstracción:** Permiten definir qué debe hacer una clase sin especificar cómo lo hace.
+
+**2. Desacoplamiento:** Facilitan la programación orientada a interfaces, donde las clases dependen de abstracciones y no de implementaciones concretas.
+
+**3. Polimorfismo:** Permiten que una clase o método funcione con cualquier clase que implemente una interfaz, aumentando la flexibilidad y reusabilidad del código.
+
+**4. Herencia múltiple:** Proporcionan una forma de herencia múltiple, permitiendo que una clase implemente múltiples interfaces.
+
+En resumen, las interfaces en Java son una herramienta poderosa para definir contratos y promover la reutilización y flexibilidad del código.
 
 
 
