@@ -862,37 +862,3 @@ estudiante1.estudiar();  // 'María está estudiando en el grado Segundo Año'
 
 Esta sintaxis hace que el código sea más limpio y fácil de entender, y proporciona una manera más tradicional de manejar la herencia y las propiedades/métodos en JavaScript. 
 
-```javascript
-
-```
-
-
-```javascript
-
-```
-
-
-```javascript
-
-```
-
-
-
-```javascript
-
-```
-
-
-```javascript
-
-```
-
-
-```javascript
-
-```
-
-
-```javascript
-
-```
