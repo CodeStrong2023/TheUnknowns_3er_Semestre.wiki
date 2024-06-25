@@ -155,7 +155,7 @@ function aleatorio(min, max){
 ```
 Esta función genera un número aleatorio entre `min` y `max`.
 
-Inicialización del Juego
+## Inicialización del Juego
 ```javascript
 window.addEventListener('load', iniciarJuego)
 
