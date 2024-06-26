@@ -412,7 +412,7 @@ console.log(concatenar("Hola", "Mundo")); // "Hola Mundo"
 
 ```
 
-#Clase 4 - Objetos Parte 1
+# Clase 4 - Objetos Parte 1
 
 ## ¿Qué son los objetos en JavaScript?
 En JavaScript, un objeto es una colección de propiedades, y una propiedad es una asociación entre un nombre (o clave) y un valor. Los objetos en JavaScript pueden contener cualquier combinación de tipos de datos, incluidos otros objetos y funciones.
