@@ -13,7 +13,7 @@ Las materias cursadas fueron:
 
 - Laboratorio III = Python y Javascript
 - Programación III = Java
-- Metodología de la Investigación
+- Elementos de Investigación
 - Organizacion Contable
 - Organizacion Empresarial
 
